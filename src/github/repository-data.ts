@@ -13,7 +13,9 @@ export type Repository = {
 };
 
 type RepositoryCandidate = {
-  [Key in keyof Repository]: Repository[Key] | undefined;
+  [Key in keyof Repository]: Key extends 'visibility'
+    ? string | undefined
+    : Repository[Key] | undefined;
 };
 
 const VISIBILITIES: readonly string[] = ['public', 'private', 'internal'];
@@ -25,9 +27,7 @@ export function normalizeRepository(repo: GitHubRepository): Repository {
     owner: repo.owner?.login,
     description: repo.description,
     archived: repo.archived,
-    visibility: (repo.visibility ?? (repo.private ? 'private' : 'public')) as
-      | Visibility
-      | undefined,
+    visibility: repo.visibility ?? (repo.private ? 'private' : 'public'),
     url: repo.html_url,
   };
 
@@ -62,7 +62,10 @@ function validateRepositoryData(
   if (typeof repo.archived !== 'boolean') {
     missingFields.push('archived');
   }
-  if (repo.visibility === undefined || !VISIBILITIES.includes(repo.visibility)) {
+  if (
+    typeof repo.visibility !== 'string' ||
+    !VISIBILITIES.includes(repo.visibility)
+  ) {
     missingFields.push('visibility');
   }
   if (typeof repo.url !== 'string' || repo.url.length === 0) {
