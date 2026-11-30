@@ -1,8 +1,8 @@
-import { readGitHubToken } from '../github/token.mjs';
-import { README_FILE, README_PATH } from '../shared/paths.mjs';
-import { writeReadme } from '../readme/write.mjs';
+import { readGitHubToken } from '../github/token.ts';
+import { README_FILE, README_PATH } from '../shared/paths.ts';
+import { writeReadme } from '../readme/write.ts';
 
-async function main() {
+async function main(): Promise<void> {
   const token = await readGitHubToken();
   const repositoryCount = await writeReadme(token, README_PATH);
 

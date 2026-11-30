@@ -1,16 +1,16 @@
-import { readGitHubToken } from '../github/token.mjs';
-import { README_FILE, README_PATH, REPOSITORY_ROOT } from '../shared/paths.mjs';
-import { runCommand } from '../shared/process.mjs';
-import { writeReadme } from '../readme/write.mjs';
+import { readGitHubToken } from '../github/token.ts';
+import { README_FILE, README_PATH, REPOSITORY_ROOT } from '../shared/paths.ts';
+import { runCommand } from '../shared/process.ts';
+import { writeReadme } from '../readme/write.ts';
 
 const BRANCH = 'master';
 const COMMIT_MESSAGE = 'update repo list';
 
-function git(...args) {
+function git(...args: string[]): Promise<string> {
   return runCommand('git', args, REPOSITORY_ROOT);
 }
 
-async function main() {
+async function main(): Promise<void> {
   const branch = await git('branch', '--show-current');
   if (branch !== BRANCH) {
     throw new Error(

@@ -1,11 +1,33 @@
-export function normalizeRepository(repo) {
-  const data = {
+import type { GitHubRepository } from './raw-types.ts';
+
+export type Visibility = 'public' | 'private' | 'internal';
+
+export type Repository = {
+  id: number;
+  name: string;
+  owner: string;
+  description: string | null | undefined;
+  archived: boolean;
+  visibility: Visibility;
+  url: string;
+};
+
+type RepositoryCandidate = {
+  [Key in keyof Repository]: Repository[Key] | undefined;
+};
+
+const VISIBILITIES: readonly string[] = ['public', 'private', 'internal'];
+
+export function normalizeRepository(repo: GitHubRepository): Repository {
+  const data: RepositoryCandidate = {
     id: repo.id,
     name: repo.name,
     owner: repo.owner?.login,
     description: repo.description,
     archived: repo.archived,
-    visibility: repo.visibility ?? (repo.private ? 'private' : 'public'),
+    visibility: (repo.visibility ?? (repo.private ? 'private' : 'public')) as
+      | Visibility
+      | undefined,
     url: repo.html_url,
   };
 
@@ -13,15 +35,20 @@ export function normalizeRepository(repo) {
   return data;
 }
 
-export function compareRepositories(left, right) {
+export function compareRepositories(
+  left: Pick<Repository, 'owner' | 'name'>,
+  right: Pick<Repository, 'owner' | 'name'>,
+): number {
   return (
     left.owner.localeCompare(right.owner) ||
     left.name.localeCompare(right.name)
   );
 }
 
-function validateRepositoryData(repo) {
-  const missingFields = [];
+function validateRepositoryData(
+  repo: RepositoryCandidate,
+): asserts repo is Repository {
+  const missingFields: string[] = [];
 
   if (!Number.isInteger(repo.id)) {
     missingFields.push('id');
@@ -35,7 +62,7 @@ function validateRepositoryData(repo) {
   if (typeof repo.archived !== 'boolean') {
     missingFields.push('archived');
   }
-  if (!['public', 'private', 'internal'].includes(repo.visibility)) {
+  if (repo.visibility === undefined || !VISIBILITIES.includes(repo.visibility)) {
     missingFields.push('visibility');
   }
   if (typeof repo.url !== 'string' || repo.url.length === 0) {

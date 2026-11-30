@@ -1,7 +1,14 @@
-import { compareRepositories } from '../github/repository-data.mjs';
+import {
+  compareRepositories,
+  type Repository,
+} from '../github/repository-data.ts';
 
-export function createReadme(username, organizations, repositories) {
-  const lines = [
+export function createReadme(
+  username: string,
+  organizations: readonly string[],
+  repositories: readonly Repository[],
+): string {
+  const lines: string[] = [
     '# Repos',
     '',
     'My repositories, grouped by account and organization.',
@@ -21,7 +28,11 @@ export function createReadme(username, organizations, repositories) {
   return `${lines.join('\n')}\n`;
 }
 
-function createOwnerLines(owner, repositories, organization) {
+function createOwnerLines(
+  owner: string,
+  repositories: readonly Repository[],
+  organization: boolean,
+): string[] {
   const ownerRepositories = repositories
     .filter((repo) => repo.owner === owner)
     .sort(compareRepositories);
@@ -34,18 +45,18 @@ function createOwnerLines(owner, repositories, organization) {
   ];
 }
 
-function createRepositoryLines(repositories) {
+function createRepositoryLines(repositories: readonly Repository[]): string[] {
   return repositories.length === 0
     ? ['> No repositories.']
     : repositories.map(createRepositoryLine);
 }
 
-function createRepositoryLine(repo) {
+function createRepositoryLine(repo: Repository): string {
   const markers = [
     repo.archived ? '**A**' : null,
     repo.visibility === 'private' ? '**P**' : null,
     repo.visibility === 'internal' ? '**I**' : null,
-  ].filter(Boolean);
+  ].filter((marker) => marker !== null);
 
   const description =
     typeof repo.description === 'string' && repo.description.length > 0

@@ -9,8 +9,9 @@ This script generates a repository inventory in `README.md` containing:
   settings, and URLs.
 - Organizations without repositories, shown with `No repositories.`
 
-Node.js 20 or newer is required. No dependency installation or build step is
-required.
+[Bun](https://bun.sh/) is required. The code is TypeScript that Bun runs
+directly, so there is no build step. Run `bun install` once to install the
+type-check tools; running the commands does not need it.
 
 ## 1. Log in to the GitHub CLI
 
@@ -31,7 +32,7 @@ owner/admin. To check the scopes, run `gh auth status`.
 To regenerate `README.md`, commit it, and push it in one step, run:
 
 ```bash
-npm run refresh
+bun run refresh
 ```
 
 The command:
@@ -44,33 +45,31 @@ The command:
   makes no commit and no push.
 - Exits with a non-zero status on any failure.
 
+`npm run refresh` works too.
+
 ## 3. Generate without committing
 
-To regenerate `README.md` without committing, use any package runner:
-
-```bash
-npm run generate
-```
-
-```bash
-pnpm run generate
-```
+To regenerate `README.md` without committing, run:
 
 ```bash
 bun run generate
 ```
 
-You can also run the script directly with Node.js:
+`npm run generate` works too.
 
-```bash
-node src/commands/generate.mjs
-```
-
-The script sends only `GET` requests to GitHub. It follows every pagination
+The command sends only `GET` requests to GitHub. It follows every pagination
 page and includes archived repositories. The personal account appears first,
 followed by organizations sorted by name. Repositories are sorted by name
 within each owner. Every organization where your role is owner/admin is
 listed, including organizations that do not have any repositories.
+
+## 4. Type-check
+
+After `bun install`, run the type check:
+
+```bash
+bun run check
+```
 
 ## Output markers
 

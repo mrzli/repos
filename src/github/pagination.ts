@@ -1,4 +1,4 @@
-export function getNextPageUrl(linkHeader) {
+export function getNextPageUrl(linkHeader: string | null): string | null {
   if (!linkHeader) {
     return null;
   }
@@ -6,7 +6,7 @@ export function getNextPageUrl(linkHeader) {
   for (const link of linkHeader.split(',')) {
     const match = link.match(/<([^>]+)>;\s*rel="next"/);
     if (match) {
-      return match[1];
+      return match[1] ?? null;
     }
   }
 

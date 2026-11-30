@@ -1,7 +1,12 @@
 {
   "private": true,
   "scripts": {
-    "generate": "node src/commands/generate.mjs",
-    "refresh": "node src/commands/refresh.mjs"
+    "generate": "bun src/commands/generate.ts",
+    "refresh": "bun src/commands/refresh.ts",
+    "check": "tsc --noEmit"
+  },
+  "devDependencies": {
+    "@types/bun": "^1.4.5",
+    "typescript": "^7.0.2"
   }
 }
