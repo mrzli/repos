@@ -13,6 +13,8 @@ export async function runCommand(command, args, cwd) {
         ? error.stderr.trim()
         : error.message;
 
-    throw new Error(`\`${[command, ...args].join(' ')}\` failed: ${details}`);
+    throw new Error(`\`${[command, ...args].join(' ')}\` failed: ${details}`, {
+      cause: error,
+    });
   }
 }

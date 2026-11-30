@@ -26,7 +26,18 @@ async function main() {
     );
   }
 
-  const token = await readGitHubToken(REPOSITORY_ROOT);
+  await git('fetch');
+  const unpushedCount = Number(
+    await git('rev-list', '--count', '@{upstream}..HEAD'),
+  );
+  if (unpushedCount > 0) {
+    throw new Error(
+      `Refusing to refresh: ${BRANCH} has ${unpushedCount} unpushed ` +
+        'commit(s). Push or reset them, then run `npm run refresh` again.',
+    );
+  }
+
+  const token = await readGitHubToken();
 
   await git('pull', '--ff-only');
 

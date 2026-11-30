@@ -9,6 +9,9 @@ This script generates a repository inventory in `README.md` containing:
   settings, and URLs.
 - Organizations without repositories, shown with `No repositories.`
 
+Node.js 20 or newer is required. No dependency installation or build step is
+required.
+
 ## 1. Log in to the GitHub CLI
 
 The scripts get a token from the [GitHub CLI](https://cli.github.com/) login,
@@ -33,8 +36,8 @@ npm run refresh
 
 The command:
 
-- Refuses to run when the current branch is not `master` or the working tree
-  has uncommitted changes.
+- Refuses to run when the current branch is not `master`, the working tree
+  has uncommitted changes, or `master` has unpushed commits.
 - Pulls with `git pull --ff-only` before generating, so runs from several
   machines do not conflict.
 - Commits only `README.md` and pushes it. When `README.md` is unchanged, it
@@ -42,9 +45,6 @@ The command:
 - Exits with a non-zero status on any failure.
 
 ## 3. Generate without committing
-
-Node.js 18 or newer is required. No dependency installation or build step is
-required.
 
 To regenerate `README.md` without committing, use any package runner:
 
