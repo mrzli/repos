@@ -63,13 +63,20 @@ followed by organizations sorted by name. Repositories are sorted by name
 within each owner. Every organization where your role is owner/admin is
 listed, including organizations that do not have any repositories.
 
-## 4. Type-check
+## 4. Type-check and test
 
-After `bun install`, run the type check:
+After `bun install`, run the type check and the tests:
 
 ```bash
 bun run check
 ```
+
+```bash
+bun test
+```
+
+The tests cover the code without side effects: README formatting,
+repository data normalization and sorting, and pagination links.
 
 ## Output markers
 
