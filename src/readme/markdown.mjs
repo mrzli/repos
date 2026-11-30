@@ -1,4 +1,4 @@
-import { compareRepositories } from './repository-data.mjs';
+import { compareRepositories } from '../github/repository-data.mjs';
 
 export function createReadme(username, organizations, repositories) {
   const lines = [

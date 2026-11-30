@@ -1,5 +1,5 @@
 import { writeFile } from 'node:fs/promises';
-import { loadRepositoryData } from './github-api.mjs';
+import { loadRepositoryData } from '../github/api.mjs';
 import { createReadme } from './markdown.mjs';
 
 export async function writeReadme(token, outputPath) {

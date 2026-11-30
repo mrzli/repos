@@ -14,7 +14,7 @@ required.
 
 ## 1. Log in to the GitHub CLI
 
-The scripts get a token from the [GitHub CLI](https://cli.github.com/) login,
+The commands get a token from the [GitHub CLI](https://cli.github.com/) login,
 so no token file is needed. Log in once:
 
 ```bash
@@ -63,7 +63,7 @@ bun run generate
 You can also run the script directly with Node.js:
 
 ```bash
-node scripts/generate-repos.mjs
+node src/commands/generate.mjs
 ```
 
 The script sends only `GET` requests to GitHub. It follows every pagination

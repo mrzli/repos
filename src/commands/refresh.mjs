@@ -1,7 +1,7 @@
-import { readGitHubToken } from './github-token.mjs';
-import { README_FILE, README_PATH, REPOSITORY_ROOT } from './paths.mjs';
-import { runCommand } from './process.mjs';
-import { writeReadme } from './readme.mjs';
+import { readGitHubToken } from '../github/token.mjs';
+import { README_FILE, README_PATH, REPOSITORY_ROOT } from '../shared/paths.mjs';
+import { runCommand } from '../shared/process.mjs';
+import { writeReadme } from '../readme/write.mjs';
 
 const BRANCH = 'master';
 const COMMIT_MESSAGE = 'update repo list';

@@ -2,6 +2,7 @@ import {
   compareRepositories,
   normalizeRepository,
 } from './repository-data.mjs';
+import { getNextPageUrl } from './pagination.mjs';
 
 const API_BASE_URL = 'https://api.github.com';
 const API_VERSION = '2026-03-10';
@@ -132,19 +133,4 @@ async function githubRequest(url, token) {
   }
 
   return response;
-}
-
-function getNextPageUrl(linkHeader) {
-  if (!linkHeader) {
-    return null;
-  }
-
-  for (const link of linkHeader.split(',')) {
-    const match = link.match(/<([^>]+)>;\s*rel="next"/);
-    if (match) {
-      return match[1];
-    }
-  }
-
-  return null;
 }

@@ -1,6 +1,6 @@
-import { readGitHubToken } from './github-token.mjs';
-import { README_FILE, README_PATH } from './paths.mjs';
-import { writeReadme } from './readme.mjs';
+import { readGitHubToken } from '../github/token.mjs';
+import { README_FILE, README_PATH } from '../shared/paths.mjs';
+import { writeReadme } from '../readme/write.mjs';
 
 async function main() {
   const token = await readGitHubToken();

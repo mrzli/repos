@@ -1,4 +1,4 @@
-import { runCommand } from './process.mjs';
+import { runCommand } from '../shared/process.mjs';
 
 export async function readGitHubToken() {
   let token = '';
