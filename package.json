@@ -3,7 +3,7 @@
   "scripts": {
     "generate": "bun src/commands/generate.ts",
     "refresh": "bun src/commands/refresh.ts",
-    "check": "tsc --noEmit",
+    "check": "tsc",
     "test": "bun test"
   },
   "devDependencies": {

@@ -6,7 +6,7 @@ export type Repository = {
   id: number;
   name: string;
   owner: string;
-  description: string | null | undefined;
+  description: string | null;
   archived: boolean;
   visibility: Visibility;
   url: string;
@@ -25,7 +25,7 @@ export function normalizeRepository(repo: GitHubRepository): Repository {
     id: repo.id,
     name: repo.name,
     owner: repo.owner?.login,
-    description: repo.description,
+    description: repo.description ?? null,
     archived: repo.archived,
     visibility: repo.visibility ?? (repo.private ? 'private' : 'public'),
     url: repo.html_url,
