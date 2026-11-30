@@ -9,43 +9,24 @@ This script generates a repository inventory in `README.md` containing:
   settings, and URLs.
 - Organizations without repositories, shown with `No repositories.`
 
-## 1. Create a GitHub token
+## 1. Log in to the GitHub CLI
 
-1. Open <https://github.com/settings/tokens>.
-2. Select **Tokens (classic)**.
-3. Select **Generate new token**, then **Generate new token (classic)**.
-4. Give the token a descriptive name, such as
-   `pat-repos-YYYY-MM`.
-5. Choose an expiration date, maybe a month from now.
-6. Select only these scopes:
-   - `repo`
-   - `read:org`
-7. Select **Generate token** and copy the token immediately.
-
-The `repo` scope is required to read private repositories. The `read:org`
-scope is required to read organization memberships and identify organizations
-where your role is owner/admin.
-
-## 2. Configure the token
-
-From the repository root, copy the sample environment file:
+The scripts get a token from the [GitHub CLI](https://cli.github.com/) login,
+so no token file is needed. Log in once:
 
 ```bash
-cp .env.sample .env.local
+gh auth login
 ```
 
-Open `.env.local` and replace the sample value:
+The default login scopes include `repo` and `read:org`. The `repo` scope is
+required to read private repositories. The `read:org` scope is required to
+read organization memberships and identify organizations where your role is
+owner/admin. To check the scopes, run `gh auth status`.
 
-```dotenv
-GITHUB_TOKEN=ghp_your_actual_token
-```
+## 2. Run the script
 
-The `.env.local` file is ignored by Git.
-
-## 3. Run the script
-
-Node.js 20.6 or newer is required for `--env-file` support. No dependency
-installation or build step is required.
+Node.js 18 or newer is required. No dependency installation or build step is
+required.
 
 Generate `README.md` using any package runner:
 
@@ -64,7 +45,7 @@ bun run generate
 You can also run the script directly with Node.js:
 
 ```bash
-node --env-file=.env.local scripts/generate-repos.mjs
+node scripts/generate-repos.mjs
 ```
 
 The script sends only `GET` requests to GitHub. It follows every pagination

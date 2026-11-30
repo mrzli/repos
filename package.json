@@ -1,6 +1,6 @@
 {
   "private": true,
   "scripts": {
-    "generate": "node --env-file=.env.local scripts/generate-repos.mjs"
+    "generate": "node scripts/generate-repos.mjs"
   }
 }

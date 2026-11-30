@@ -1,24 +1,12 @@
-import { writeFile } from 'node:fs/promises';
-import { loadRepositoryData } from './github-api.mjs';
-import { createReadme } from './markdown.mjs';
-
-const OUTPUT_PATH = 'README.md';
-const token = process.env.GITHUB_TOKEN;
+import { readGitHubToken } from './github-token.mjs';
+import { README_FILE, README_PATH, REPOSITORY_ROOT } from './paths.mjs';
+import { writeReadme } from './readme.mjs';
 
 async function main() {
-  if (!token) {
-    throw new Error(
-      'GITHUB_TOKEN is missing. Add it to .env.local, then run ' +
-        '`npm run generate`.',
-    );
-  }
+  const token = await readGitHubToken(REPOSITORY_ROOT);
+  const repositoryCount = await writeReadme(token, README_PATH);
 
-  const { username, organizations, repositories } =
-    await loadRepositoryData(token);
-  const markdown = createReadme(username, organizations, repositories);
-  await writeFile(OUTPUT_PATH, markdown, 'utf8');
-
-  console.error(`Wrote ${OUTPUT_PATH} with ${repositories.length} repositories.`);
+  console.error(`Wrote ${README_FILE} with ${repositoryCount} repositories.`);
 }
 
 main().catch((error) => {
