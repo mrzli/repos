@@ -1,6 +1,7 @@
 {
   "private": true,
   "scripts": {
-    "generate": "node scripts/generate-repos.mjs"
+    "generate": "node scripts/generate-repos.mjs",
+    "refresh": "node scripts/refresh.mjs"
   }
 }

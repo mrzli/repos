@@ -1,0 +1,54 @@
+import { readGitHubToken } from './github-token.mjs';
+import { README_FILE, README_PATH, REPOSITORY_ROOT } from './paths.mjs';
+import { runCommand } from './process.mjs';
+import { writeReadme } from './readme.mjs';
+
+const BRANCH = 'master';
+const COMMIT_MESSAGE = 'update repo list';
+
+function git(...args) {
+  return runCommand('git', args, REPOSITORY_ROOT);
+}
+
+async function main() {
+  const branch = await git('branch', '--show-current');
+  if (branch !== BRANCH) {
+    throw new Error(
+      `Refusing to refresh: the current branch is ` +
+        `'${branch || '(detached HEAD)'}', not '${BRANCH}'.`,
+    );
+  }
+
+  if ((await git('status', '--porcelain')).length > 0) {
+    throw new Error(
+      'Refusing to refresh: the working tree has uncommitted changes. ' +
+        'Commit or stash them, then run `npm run refresh` again.',
+    );
+  }
+
+  const token = await readGitHubToken(REPOSITORY_ROOT);
+
+  await git('pull', '--ff-only');
+
+  const repositoryCount = await writeReadme(token, README_PATH);
+
+  if ((await git('status', '--porcelain', '--', README_FILE)).length === 0) {
+    console.error(
+      `${README_FILE} is unchanged (${repositoryCount} repositories). ` +
+        'Nothing to commit or push.',
+    );
+    return;
+  }
+
+  await git('commit', '--message', COMMIT_MESSAGE, '--', README_FILE);
+  await git('push');
+
+  console.error(
+    `Committed and pushed ${README_FILE} with ${repositoryCount} repositories.`,
+  );
+}
+
+main().catch((error) => {
+  console.error(error instanceof Error ? error.message : String(error));
+  process.exitCode = 1;
+});

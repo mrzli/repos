@@ -23,12 +23,30 @@ required to read private repositories. The `read:org` scope is required to
 read organization memberships and identify organizations where your role is
 owner/admin. To check the scopes, run `gh auth status`.
 
-## 2. Run the script
+## 2. Refresh the published list
+
+To regenerate `README.md`, commit it, and push it in one step, run:
+
+```bash
+npm run refresh
+```
+
+The command:
+
+- Refuses to run when the current branch is not `master` or the working tree
+  has uncommitted changes.
+- Pulls with `git pull --ff-only` before generating, so runs from several
+  machines do not conflict.
+- Commits only `README.md` and pushes it. When `README.md` is unchanged, it
+  makes no commit and no push.
+- Exits with a non-zero status on any failure.
+
+## 3. Generate without committing
 
 Node.js 18 or newer is required. No dependency installation or build step is
 required.
 
-Generate `README.md` using any package runner:
+To regenerate `README.md` without committing, use any package runner:
 
 ```bash
 npm run generate
