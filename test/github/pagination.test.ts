@@ -1,5 +1,5 @@
 import { describe, expect, test } from 'bun:test';
-import { getNextPageUrl } from './pagination.ts';
+import { getNextPageUrl } from '../../src/github/pagination.ts';
 
 describe('getNextPageUrl', () => {
   test('returns null when there is no Link header', () => {

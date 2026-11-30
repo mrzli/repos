@@ -1,6 +1,6 @@
 import { describe, expect, test } from 'bun:test';
-import type { Repository } from '../github/repository-data.ts';
-import { createReadme } from './markdown.ts';
+import type { Repository } from '../../src/github/repository-data.ts';
+import { createReadme } from '../../src/readme/markdown.ts';
 
 const HEADER = [
   '# Repos',

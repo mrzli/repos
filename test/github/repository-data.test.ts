@@ -1,6 +1,9 @@
 import { describe, expect, test } from 'bun:test';
-import type { GitHubRepository } from './raw-types.ts';
-import { compareRepositories, normalizeRepository } from './repository-data.ts';
+import type { GitHubRepository } from '../../src/github/raw-types.ts';
+import {
+  compareRepositories,
+  normalizeRepository,
+} from '../../src/github/repository-data.ts';
 
 function rawRepository(
   overrides: Partial<GitHubRepository> = {},

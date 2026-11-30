@@ -76,7 +76,8 @@ bun test
 ```
 
 The tests cover the code without side effects: README formatting,
-repository data normalization and sorting, and pagination links.
+repository data normalization and sorting, and pagination links. They live
+in `test/`, whose folders mirror `src/`.
 
 ## Output markers
 
