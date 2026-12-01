@@ -34,6 +34,7 @@ My repositories, grouped by account and organization.
 - **P** [.meta](https://github.com/mrzli-jslib/.meta) - &lt;NO-DESCRIPTION&gt;
 - [assert](https://github.com/mrzli-jslib/assert) - _Assert library._
 - [generic-types](https://github.com/mrzli-jslib/generic-types) - _Generic typescript types._
+- [inspect](https://github.com/mrzli-jslib/inspect) - _Turns any value into a short, safe text for messages._
 - [numeric](https://github.com/mrzli-jslib/numeric) - _Number-related utility functions._
 
 ## mrzli-other (Org)
