@@ -31,7 +31,7 @@ My repositories, grouped by account and organization.
 
 ## mrzli-jslib (Org)
 
-- **P** [.meta](https://github.com/mrzli-jslib/.meta) - &lt;NO-DESCRIPTION&gt;
+- **P** [.meta](https://github.com/mrzli-jslib/.meta) - _Shared rules, templates and tooling for the @mrzli-jslib libraries._
 - [assert](https://github.com/mrzli-jslib/assert) - _Assert library._
 - [generic-types](https://github.com/mrzli-jslib/generic-types) - _Generic typescript types._
 - [inspect](https://github.com/mrzli-jslib/inspect) - _Turns any value into a short, safe text for messages._
