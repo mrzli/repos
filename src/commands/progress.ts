@@ -31,6 +31,12 @@ export function formatGitHubProgress(event: GitHubProgressEvent): string {
   }
 }
 
+// Writes to stderr directly, because Bun prints `console.error` output in red
+// on a terminal, and red is kept for failures.
+export function reportStatus(message: string): void {
+  process.stderr.write(`${message}\n`);
+}
+
 export function reportGitHubProgress(event: GitHubProgressEvent): void {
-  console.error(formatGitHubProgress(event));
+  reportStatus(formatGitHubProgress(event));
 }

@@ -2,7 +2,7 @@ import { readGitHubToken } from '../github/token.ts';
 import { README_FILE, README_PATH, REPOSITORY_ROOT } from '../shared/paths.ts';
 import { runCommand } from '../shared/process.ts';
 import { writeReadme } from '../readme/write.ts';
-import { reportGitHubProgress } from './progress.ts';
+import { reportGitHubProgress, reportStatus } from './progress.ts';
 
 const BRANCH = 'master';
 const COMMIT_MESSAGE = 'update repo list';
@@ -11,12 +11,8 @@ function git(...args: string[]): Promise<string> {
   return runCommand('git', args, REPOSITORY_ROOT);
 }
 
-function reportStep(message: string): void {
-  console.error(message);
-}
-
 async function main(): Promise<void> {
-  reportStep('Checking the branch and working tree...');
+  reportStatus('Checking the branch and working tree...');
   const branch = await git('branch', '--show-current');
   if (branch !== BRANCH) {
     throw new Error(
@@ -32,9 +28,9 @@ async function main(): Promise<void> {
     );
   }
 
-  reportStep('Fetching from the remote...');
+  reportStatus('Fetching from the remote...');
   await git('fetch');
-  reportStep('Checking for unpushed commits...');
+  reportStatus('Checking for unpushed commits...');
   const unpushedCount = Number(
     await git('rev-list', '--count', '@{upstream}..HEAD'),
   );
@@ -45,10 +41,10 @@ async function main(): Promise<void> {
     );
   }
 
-  reportStep('Reading the GitHub token...');
+  reportStatus('Reading the GitHub token...');
   const token = await readGitHubToken();
 
-  reportStep('Pulling with fast-forward only...');
+  reportStatus('Pulling with fast-forward only...');
   await git('pull', '--ff-only');
 
   const repositoryCount = await writeReadme(
@@ -58,19 +54,19 @@ async function main(): Promise<void> {
   );
 
   if ((await git('status', '--porcelain', '--', README_FILE)).length === 0) {
-    console.error(
+    reportStatus(
       `${README_FILE} is unchanged (${repositoryCount} repositories). ` +
         'Nothing to commit or push.',
     );
     return;
   }
 
-  reportStep(`Committing ${README_FILE}...`);
+  reportStatus(`Committing ${README_FILE}...`);
   await git('commit', '--message', COMMIT_MESSAGE, '--', README_FILE);
-  reportStep('Pushing...');
+  reportStatus('Pushing...');
   await git('push');
 
-  console.error(
+  reportStatus(
     `Committed and pushed ${README_FILE} with ${repositoryCount} repositories.`,
   );
 }
