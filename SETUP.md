@@ -43,6 +43,8 @@ The command:
   machines do not conflict.
 - Commits only `README.md` and pushes it. When `README.md` is unchanged, it
   makes no commit and no push.
+- Prints a plain line to stderr as each slow step starts or finishes, such as
+  the git steps and the GitHub loading progress.
 - Exits with a non-zero status on any failure.
 
 `npm run refresh` works too.
@@ -56,6 +58,9 @@ bun run generate
 ```
 
 `npm run generate` works too.
+
+The command prints the GitHub loading progress to stderr, one plain line per
+step.
 
 The command sends only `GET` requests to GitHub. It follows every pagination
 page and includes archived repositories. The personal account appears first,

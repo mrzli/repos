@@ -1,10 +1,15 @@
 import { readGitHubToken } from '../github/token.ts';
 import { README_FILE, README_PATH } from '../shared/paths.ts';
 import { writeReadme } from '../readme/write.ts';
+import { reportGitHubProgress } from './progress.ts';
 
 async function main(): Promise<void> {
   const token = await readGitHubToken();
-  const repositoryCount = await writeReadme(token, README_PATH);
+  const repositoryCount = await writeReadme(
+    token,
+    README_PATH,
+    reportGitHubProgress,
+  );
 
   console.error(`Wrote ${README_FILE} with ${repositoryCount} repositories.`);
 }

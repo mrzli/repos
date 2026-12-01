@@ -4,6 +4,7 @@ import {
   type Repository,
 } from './repository-data.ts';
 import { getNextPageUrl } from './pagination.ts';
+import type { GitHubProgressCallback } from './progress.ts';
 import type {
   GitHubMembership,
   GitHubRepository,
@@ -22,7 +23,9 @@ export type RepositoryData = {
 
 export async function loadRepositoryData(
   token: string,
+  onProgress: GitHubProgressCallback,
 ): Promise<RepositoryData> {
+  onProgress({ type: 'loading-user' });
   const userResponse = await githubRequest(`${API_BASE_URL}/user`, token);
   const user = (await userResponse.json()) as GitHubUser;
 
@@ -30,12 +33,20 @@ export async function loadRepositoryData(
     throw new Error('GitHub did not return a valid authenticated user.');
   }
 
+  onProgress({ type: 'loaded-user', username: user.login });
+
+  onProgress({ type: 'loading-personal-repositories' });
   const personalRepositories = await fetchAll<GitHubRepository>(
     '/user/repos?affiliation=owner&visibility=all',
     token,
   );
+  onProgress({
+    type: 'loaded-personal-repositories',
+    repositoryCount: personalRepositories.length,
+  });
+
   const { organizations, repositories: organizationRepositories } =
-    await loadOrganizationData(token);
+    await loadOrganizationData(token, onProgress);
 
   return {
     username: user.login,
@@ -47,10 +58,14 @@ export async function loadRepositoryData(
   };
 }
 
-async function loadOrganizationData(token: string): Promise<{
+async function loadOrganizationData(
+  token: string,
+  onProgress: GitHubProgressCallback,
+): Promise<{
   organizations: string[];
   repositories: GitHubRepository[];
 }> {
+  onProgress({ type: 'loading-organizations' });
   const memberships = await fetchAll<GitHubMembership>(
     '/user/memberships/orgs?state=active',
     token,
@@ -61,7 +76,7 @@ async function loadOrganizationData(token: string): Promise<{
   const organizations: string[] = [];
   const organizationRepositories: GitHubRepository[] = [];
 
-  for (const membership of ownedOrganizations) {
+  const organizationNames = ownedOrganizations.map((membership) => {
     const organization = membership.organization?.login;
 
     if (typeof organization !== 'string' || organization.length === 0) {
@@ -70,6 +85,17 @@ async function loadOrganizationData(token: string): Promise<{
       );
     }
 
+    return organization;
+  });
+
+  onProgress({
+    type: 'found-organizations',
+    organizations: [...organizationNames].sort((left, right) =>
+      left.localeCompare(right),
+    ),
+  });
+
+  for (const [index, organization] of organizationNames.entries()) {
     organizations.push(organization);
 
     const repositories = await fetchAll<GitHubRepository>(
@@ -78,6 +104,13 @@ async function loadOrganizationData(token: string): Promise<{
     );
 
     organizationRepositories.push(...repositories);
+    onProgress({
+      type: 'loaded-organization-repositories',
+      organization,
+      repositoryCount: repositories.length,
+      position: index + 1,
+      total: organizationNames.length,
+    });
   }
 
   return {
