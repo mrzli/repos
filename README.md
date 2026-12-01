@@ -32,10 +32,10 @@ My repositories, grouped by account and organization.
 ## mrzli-jslib (Org)
 
 - **P** [.meta](https://github.com/mrzli-jslib/.meta) - _Shared rules, templates and tooling for the @mrzli-jslib libraries._
-- [assert](https://github.com/mrzli-jslib/assert) - _Assert library._
-- [generic-types](https://github.com/mrzli-jslib/generic-types) - _Generic typescript types._
+- [assert](https://github.com/mrzli-jslib/assert) - _Assertions that narrow types and fail fast with clear messages._
+- [generic-types](https://github.com/mrzli-jslib/generic-types) - _Strict utility types for TypeScript objects, with no runtime code._
 - [inspect](https://github.com/mrzli-jslib/inspect) - _Turns any value into a short, safe text for messages._
-- [numeric](https://github.com/mrzli-jslib/numeric) - _Number-related utility functions._
+- [numeric](https://github.com/mrzli-jslib/numeric) - _Strict number parsing, rounding, clamping and other number helpers._
 
 ## mrzli-other (Org)
 
