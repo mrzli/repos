@@ -73,31 +73,25 @@ async function loadOrganizationData(
   const ownedOrganizations = memberships.filter(
     (membership) => membership.role === 'admin',
   );
-  const organizations: string[] = [];
   const organizationRepositories: GitHubRepository[] = [];
 
-  const organizationNames = ownedOrganizations.map((membership) => {
-    const organization = membership.organization?.login;
+  const organizations = ownedOrganizations
+    .map((membership) => {
+      const organization = membership.organization?.login;
 
-    if (typeof organization !== 'string' || organization.length === 0) {
-      throw new Error(
-        'GitHub returned an organization membership without a login.',
-      );
-    }
+      if (typeof organization !== 'string' || organization.length === 0) {
+        throw new Error(
+          'GitHub returned an organization membership without a login.',
+        );
+      }
 
-    return organization;
-  });
+      return organization;
+    })
+    .sort((left, right) => left.localeCompare(right));
 
-  onProgress({
-    type: 'found-organizations',
-    organizations: [...organizationNames].sort((left, right) =>
-      left.localeCompare(right),
-    ),
-  });
+  onProgress({ type: 'found-organizations', organizations });
 
-  for (const [index, organization] of organizationNames.entries()) {
-    organizations.push(organization);
-
+  for (const [index, organization] of organizations.entries()) {
     const repositories = await fetchAll<GitHubRepository>(
       `/orgs/${encodeURIComponent(organization)}/repos?type=all`,
       token,
@@ -109,16 +103,11 @@ async function loadOrganizationData(
       organization,
       repositoryCount: repositories.length,
       position: index + 1,
-      total: organizationNames.length,
+      total: organizations.length,
     });
   }
 
-  return {
-    organizations: organizations.sort((left, right) =>
-      left.localeCompare(right),
-    ),
-    repositories: organizationRepositories,
-  };
+  return { organizations, repositories: organizationRepositories };
 }
 
 function mergeRepositories(

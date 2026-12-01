@@ -16,7 +16,7 @@ function reportStep(message: string): void {
 }
 
 async function main(): Promise<void> {
-  reportStep(`Checking the branch and working tree...`);
+  reportStep('Checking the branch and working tree...');
   const branch = await git('branch', '--show-current');
   if (branch !== BRANCH) {
     throw new Error(

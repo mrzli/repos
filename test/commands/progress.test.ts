@@ -23,6 +23,30 @@ describe('formatGitHubProgress', () => {
     ).toBe('Loaded 42 personal repositories.');
   });
 
+  test('uses singular wording for a count of one', () => {
+    expect(
+      formatGitHubProgress({
+        type: 'loaded-personal-repositories',
+        repositoryCount: 1,
+      }),
+    ).toBe('Loaded 1 personal repository.');
+    expect(
+      formatGitHubProgress({
+        type: 'found-organizations',
+        organizations: ['a'],
+      }),
+    ).toBe('Found 1 organization: a.');
+    expect(
+      formatGitHubProgress({
+        type: 'loaded-organization-repositories',
+        organization: 'a',
+        repositoryCount: 1,
+        position: 1,
+        total: 1,
+      }),
+    ).toBe('Loaded 1 repository from a (1/1).');
+  });
+
   test('formats the organization steps', () => {
     expect(formatGitHubProgress({ type: 'loading-organizations' })).toBe(
       'Loading organizations...',

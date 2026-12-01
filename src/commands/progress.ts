@@ -1,5 +1,9 @@
 import type { GitHubProgressEvent } from '../github/progress.ts';
 
+function pluralize(count: number, singular: string, plural: string): string {
+  return `${count} ${count === 1 ? singular : plural}`;
+}
+
 export function formatGitHubProgress(event: GitHubProgressEvent): string {
   switch (event.type) {
     case 'loading-user':
@@ -9,17 +13,19 @@ export function formatGitHubProgress(event: GitHubProgressEvent): string {
     case 'loading-personal-repositories':
       return 'Loading personal repositories...';
     case 'loaded-personal-repositories':
-      return `Loaded ${event.repositoryCount} personal repositories.`;
+      return (
+        `Loaded ${pluralize(event.repositoryCount, 'personal repository', 'personal repositories')}.`
+      );
     case 'loading-organizations':
       return 'Loading organizations...';
     case 'found-organizations':
       return event.organizations.length === 0
         ? 'Found no organizations.'
-        : `Found ${event.organizations.length} organizations: ` +
+        : `Found ${pluralize(event.organizations.length, 'organization', 'organizations')}: ` +
             `${event.organizations.join(', ')}.`;
     case 'loaded-organization-repositories':
       return (
-        `Loaded ${event.repositoryCount} repositories from ` +
+        `Loaded ${pluralize(event.repositoryCount, 'repository', 'repositories')} from ` +
         `${event.organization} (${event.position}/${event.total}).`
       );
   }
