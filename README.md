@@ -14,6 +14,7 @@ My repositories, grouped by account and organization.
 - **P** [learning](https://github.com/mrzli/learning) - _Repo for learning._
 - [mrzli.github.io](https://github.com/mrzli/mrzli.github.io) - _My CV site._
 - **P** [omarchy-lab](https://github.com/mrzli/omarchy-lab) - _Experimenting with Omarchy desktop apps._
+- [project-tooling](https://github.com/mrzli/project-tooling) - _Templates and commands that set up and sync a project's bin/dev and tools/._
 - [repos](https://github.com/mrzli/repos) - _Links to my repos._
 - [skills](https://github.com/mrzli/skills) - _Agent skills._
 - **P** [trading-app](https://github.com/mrzli/trading-app) - _Market chart._
@@ -33,6 +34,7 @@ My repositories, grouped by account and organization.
 
 - **P** [.meta](https://github.com/mrzli-jslib/.meta) - _Shared rules, templates and tooling for the @mrzli-jslib libraries._
 - [assert](https://github.com/mrzli-jslib/assert) - _Assertions that narrow types and fail fast with clear messages._
+- [cli](https://github.com/mrzli-jslib/cli) - _Declare command-line commands once to parse, document and complete them._
 - [generic-types](https://github.com/mrzli-jslib/generic-types) - _Strict utility types for TypeScript objects, with no runtime code._
 - [inspect](https://github.com/mrzli-jslib/inspect) - _Turns any value into a short, safe text for messages._
 - [numeric](https://github.com/mrzli-jslib/numeric) - _Strict number parsing, rounding, clamping and other number helpers._
