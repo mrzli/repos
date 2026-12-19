@@ -14,7 +14,7 @@ My repositories, grouped by account and organization.
 - **P** [learning](https://github.com/mrzli/learning) - _Repo for learning._
 - [mrzli.github.io](https://github.com/mrzli/mrzli.github.io) - _My CV site._
 - **P** [omarchy-lab](https://github.com/mrzli/omarchy-lab) - _Experimenting with Omarchy desktop apps._
-- [project-template](https://github.com/mrzli/project-template) - _Templates and commands that set up and sync a project's bin/dev and tools/._
+- [project-template](https://github.com/mrzli/project-template) - _A project template: general rules, development tooling and language layers, with commands to create projects and keep them in sync._
 - [repos](https://github.com/mrzli/repos) - _Links to my repos._
 - [skills](https://github.com/mrzli/skills) - _Agent skills._
 - **P** [trading-app](https://github.com/mrzli/trading-app) - _Market chart._
